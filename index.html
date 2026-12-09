@@ -2243,7 +2243,7 @@ body.tut-nb #home-cta { display: none !important; }
             top.innerText = `${favs.length} saved · ${inZine} already in My_Zine`;
             g.innerHTML = favs.map(id => {
                 const it = itemOf(id), inCart = cart.some(c => c.id === id);
-                return `<div class="fav-card"><div class="th" style="background-image:url('https://build.yourzine.workers.dev/${it.imgUrl}')" onclick="favZoom('${id}')"></div>${id}<div class="row"><button class="${inCart ? 'on' : ''}" onclick="favAdd('${id}')" aria-label="${inCart ? 'Remove from' : 'Add to'} My_Zine">${inCart ? '✓' : '+'}</button><button onclick="toggleFav('${id}')" aria-label="Remove from wishlist">♥</button></div></div>`;
+                return `<div class="fav-card"><div class="th" style="background-image:url('${it.imgUrl}')" onclick="favZoom('${id}')"></div>${id}<div class="row"><button class="${inCart ? 'on' : ''}" onclick="favAdd('${id}')" aria-label="${inCart ? 'Remove from' : 'Add to'} My_Zine">${inCart ? '✓' : '+'}</button><button onclick="toggleFav('${id}')" aria-label="Remove from wishlist">♥</button></div></div>`;
             }).join('');
         }
         function favZoom(id) { const it = itemOf(id); if (it) openLightboxCatalog(it.num, it.idx); }
@@ -2333,7 +2333,7 @@ body.tut-nb #home-cta { display: none !important; }
         }
         function qpSpreads(ids) {
             let h = ''; const last = spreadOf(ids.length - 1);
-            const half = (cls, id) => id ? `<div class="page-spread pp ${cls}" style="background-image:url('https://build.yourzine.workers.dev/${itemOf(id).imgUrl}')"></div>` : `<div class="page-spread pp empty ${cls}"></div>`;
+            const half = (cls, id) => id ? `<div class="page-spread pp ${cls}" style="background-image:url('${itemOf(id).imgUrl}')"></div>` : `<div class="page-spread pp empty ${cls}"></div>`;
             for (let i = 0; i <= last; i++) {
                 const li = i === 0 ? -1 : i * 2 - 1, ri = i === 0 ? 0 : i * 2;
                 const L = li >= 0 ? ids[li] : null, R = ids[ri] || null;
@@ -2757,7 +2757,7 @@ body.tut-nb #home-cta { display: none !important; }
             document.getElementById('dk-next').disabled = document.getElementById('dk-last').disabled = target >= last;
             // thumbnails strip
             const th = document.getElementById('dk-thumbs'), sl = th.scrollLeft;
-            const half = (cls, u) => u ? `<div class="page-spread ${cls}" style="background-image:url('https://build.yourzine.workers.dev/${u}')"></div>` : `<div class="page-spread pp empty ${cls}"></div>`;
+            const half = (cls, u) => u ? `<div class="page-spread ${cls}" style="background-image:url('${u}')"></div>` : `<div class="page-spread pp empty ${cls}"></div>`;
             let h = '';
             for (let i = 0; i <= last; i++) { const t = spreadImgs(i); h += `<div class="dk-sp dk-th${i === target ? ' cur' : ''}" data-sp="${i}"><div class="booklet-spread-wrapper">${half('pl', t.l)}${half('pr', t.r)}</div><div class="dk-cap">${dkLabel(i)}</div></div>`; }
             th.innerHTML = h; th.scrollLeft = sl;
@@ -2786,7 +2786,7 @@ body.tut-nb #home-cta { display: none !important; }
                 const back = isBack(it.id), nextBack = cart[i + 1] && isBack(cart[i + 1].id);
                 return `<div class="cart-item dk-row" data-i="${i}" ${back ? '' : 'draggable="true"'}>
                     <span class="dk-grip">${back ? '🔒' : '⠿'}</span>
-                    <span class="dk-thumb" style="background-image:url('https://build.yourzine.workers.dev/${it.imgUrl}')"></span>
+                    <span class="dk-thumb" style="background-image:url('${it.imgUrl}')"></span>
                     <span class="dk-lbl" onclick="openLightboxCart(${i})"><b>Pg ${i + 1}:</b> ${it.id}${back ? ' (Back)' : ''}</span>
                     <div class="cart-controls">
                         <button onclick="moveItem(${i}, -1)" ${back || i === 0 ? 'disabled' : ''}>▲</button>
